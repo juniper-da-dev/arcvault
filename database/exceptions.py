@@ -1,2 +1,0 @@
-class NoAccount(Exception):
-    pass
