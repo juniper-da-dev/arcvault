@@ -1,0 +1,13 @@
+[project]
+name = "arcvault-dev"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "cryptography>=50.0.2",
+    "litestar>=2.25.0",
+    "pydantic>=2.14.4",
+    "pyrefly>=0.60.0",
+    "python-dotenv>=1.2.4",
+    "shamir-lbodlev>=0.2.2",
+    "uvicorn>=0.54.0",
+]
