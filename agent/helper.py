@@ -25,9 +25,6 @@ def send(message: str | bytes | bytearray, bytes_amnt: int=2048):
     finally:
         client.close()
 
-    if response == "[Errno 107] Transport endpoint is not connected":
-        return {"status": "offline"}
-
     return response
 
 def check_initialization():
@@ -44,5 +41,8 @@ def check_agent():
         else:
             return "unhealthy"
     except Exception as e:
-        return {"error": str(e)} # TODO: Add more specific exception handling
+        if e == "[Errno 107] Transport endpoint is not connected":
+            return "unhealthy"
+        else:
+            return {"error": str(e)} # TODO: Add more specific exception handling
 
